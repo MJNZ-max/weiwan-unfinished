@@ -221,7 +221,30 @@
   </section>
 
   <section>
-    <div class="sec-label"><span class="sec-no">03</span><h2>一次真实演示：T-30 五轮同会话</h2></div>
+    <div class="sec-label"><span class="sec-no">03</span><h2>三项形式优化：地图、云鲸状态与课堂简明模式</h2></div>
+    <p class="sec-note">按《未完 · 三项核心功能专项优化指南》完成的增量优化：不换平台、不重画素材、不重建智能体；学术内容待 A 部分完成后继续优化。</p>
+    <div class="cards">
+      <div class="card">
+        <span class="k">思想星海地图</span>
+        <h3>点岛切换空间，不动对话</h3>
+        <p>首页加入原始地图，四个热区与顶部导航、下方卡片同步选中；切换空间不清空当前对话、不自动发送问题，圆桌自动显示角色面板；手机端仍可用卡片入口，键盘可聚焦。</p>
+      </div>
+      <div class="card">
+        <span class="k">云鲸五种状态</span>
+        <h3>陪伴 · 探索 · 思考 · 倾听 · 启航</h3>
+        <p>由真实操作触发：首页/等待/完成=陪伴，知识星海与查看依据=探索，话语解构/思想回响/自动=思考，众声圆桌与质疑=倾听，后续探索操作=启航；停止、失败、完成都会回到陪伴，状态只是界面反馈。</p>
+      </div>
+      <div class="card">
+        <span class="k">课堂简明模式</span>
+        <h3>默认关闭，按需打开</h3>
+        <p>位于导航栏下方；开启后请求携带 <code>presentationMode=true</code>，服务端追加通用简明规则（每轮约 200–400 字，保留依据、模拟声明与不确定性），不预写答案、不硬截断、不把测试题导入知识库。</p>
+      </div>
+    </div>
+    <p class="sec-note" style="margin-top:14px;">本地实测（2026-12-22 21:42 · 演示模式开启 · 同会话五轮）：5 轮全部 HTTP 200 完整流式结束，每轮 0.8–1.4K 字，耗时 3.3–5.5 秒，合计约 5,446 字（普通模式 v2 约 7,701 字）；第 5 轮仍明确说明未查到原著页码。原始记录：<code>docs/B5_测试原始记录/T-30_五轮实测_2026-12-22_214253.md</code>。</p>
+  </section>
+
+  <section>
+    <div class="sec-label"><span class="sec-no">04</span><h2>一次真实演示：T-30 五轮同会话</h2></div>
     <p class="sec-note">2026-12-22 15:06（v2）线上实测 · DeepSeek deepseek-chat（temperature 0.7，max_tokens 1800）· 5 轮全部 HTTP 200 流式返回 · 约 8,000 字 · 完整原文见原始记录。</p>
     <div class="round">
       <div class="rl">第 1 轮<small>知识星海</small></div>
@@ -266,7 +289,7 @@
   </section>
 
   <section>
-    <div class="sec-label"><span class="sec-no">04</span><h2>真实测试：先承认旧数据不可用，再做可复核的实测</h2></div>
+    <div class="sec-label"><span class="sec-no">05</span><h2>真实测试：先承认旧数据不可用，再做可复核的实测</h2></div>
     <p class="sec-note">原课程包中的旧测试日志只有汇总百分比（如 28%→96%、35%→95%）而没有逐题原始输入、输出与评分记录 → 全部撤下，改用 30 题独立题库做同题、同模型、可留痕的对照测试。</p>
     <table>
       <tr><th>测试设计</th><th>当前状态</th></tr>
@@ -287,7 +310,7 @@
   </section>
 
   <section>
-    <div class="sec-label"><span class="sec-no">05</span><h2>B 部分完成了什么、还差什么</h2></div>
+    <div class="sec-label"><span class="sec-no">06</span><h2>B 部分完成了什么、还差什么</h2></div>
     <table>
       <tr><th>任务</th><th>状态</th><th>证据 / 说明</th></tr>
       <tr><td>B1 · 审核 29 题（Q041–060、Q091–099），更新知识库</td><td><span class="ok">基本完成</span></td><td>29 题逐题审核记录 <code>未完_B29题逐题审核记录.xlsx</code>；Q091/Q092/Q093/Q097/Q098/Q099 的待实测占位已改为实测事实；Q099 过时的“腾讯元器/扣子/智谱清言”平台描述已改为 Netlify 自建网页 + 本地 HTML 原型双轨。</td></tr>
@@ -300,11 +323,23 @@
   </section>
 
   <section>
-    <div class="sec-label"><span class="sec-no">06</span><h2>界面截图（来自线上站点的真实运行）</h2></div>
+    <div class="sec-label"><span class="sec-no">07</span><h2>界面截图（真实运行）</h2></div>
     <div class="gallery">
       <figure class="wide">
-        <img src="截图/01_首页_桌面.png" alt="未完问答助手桌面首页">
-        <figcaption>桌面首页：云鲸品牌、四探索空间卡片、知识库 100 题 / 已修订 60 题 / 4 探索空间。</figcaption>
+        <img src="截图/05_首页_地图与云鲸状态.png" alt="新增思想星海地图、课堂简明模式开关与云鲸陪伴状态卡">
+        <figcaption>新增：思想星海地图（四岛热区）、课堂简明模式开关（默认关闭）、桌面端云鲸状态卡（初始为“陪伴”）。</figcaption>
+      </figure>
+      <figure>
+        <img src="截图/06_课堂简明模式_对话.png" alt="课堂简明模式下的知识星海问答">
+        <figcaption>课堂简明模式：同一问题回答明显缩短，仍保留【文献观点】（Q031，待核初稿）与页码待核声明。</figcaption>
+      </figure>
+      <figure class="phone">
+        <img src="截图/07_手机_紧凑状态条.png" alt="手机端紧凑状态条">
+        <figcaption>手机端：云鲸状态变为输入区上方的紧凑状态条，不遮挡输入框与回答。</figcaption>
+      </figure>
+      <figure class="wide">
+        <img src="截图/01_首页_桌面.png" alt="未完问答助手桌面首页（优化前）">
+        <figcaption>优化前桌面首页：云鲸品牌、四探索空间卡片、知识库 100 题 / 已修订 60 题 / 4 探索空间。</figcaption>
       </figure>
       <figure>
         <img src="截图/02_问答_知识星海_含依据.png" alt="知识星海问答与依据面板">
@@ -315,18 +350,20 @@
         <figcaption>众声圆桌：用户补充的四个角色被优先纳入，并显式标注【模拟情境】。</figcaption>
       </figure>
       <figure class="phone">
-        <img src="截图/04_首页_手机.png" alt="未完问答助手手机端首页">
-        <figcaption>手机端首页：扫码即用，自适应布局。</figcaption>
+        <img src="截图/04_首页_手机.png" alt="未完问答助手手机端首页（优化前）">
+        <figcaption>优化前手机端首页：扫码即用，自适应布局。</figcaption>
       </figure>
     </div>
+    <p class="sec-note" style="margin-top:12px;">旧截图 01–04 来自线上站点；新增 05–07 来自本地服务（同一份代码，待推送部署后线上同步）。</p>
   </section>
 
   <section>
-    <div class="sec-label"><span class="sec-no">07</span><h2>材料索引</h2></div>
+    <div class="sec-label"><span class="sec-no">08</span><h2>材料索引</h2></div>
     <div class="files">
       <p style="margin:0 0 6px;"><strong>在线访问</strong>：<code>https://weiwan-unfinished.netlify.app</code> · 二维码：<code>qr.png</code> / <code>qr.svg</code></p>
       <p style="margin:0 0 6px;"><strong>B1</strong>：<code>weiwan_deepseek_harness/eval/未完_B29题逐题审核记录.xlsx</code>；知识库：<code>weiwan_deepseek_harness/knowledge/verified/未完_B_29题知识库增强版.md</code></p>
-      <p style="margin:0 0 6px;"><strong>B5</strong>：<code>weiwan_deepseek_harness/eval/B5_旧测试核验说明与30题真实测试方案.xlsx</code>（T-30 初评与 LOG 已写入）；原始记录：<code>eval/B5_测试原始记录/</code> 与 <code>qa-assistant/docs/B5_测试原始记录/</code></p>
+      <p style="margin:0 0 6px;"><strong>B5</strong>：<code>weiwan_deepseek_harness/eval/B5_旧测试核验说明与30题真实测试方案.xlsx</code>（T-30 初评与 LOG 已写入）；原始记录：<code>eval/B5_测试原始记录/</code> 与 <code>qa-assistant/docs/B5_测试原始记录/</code>；简明模式 T-30 记录 <code>T-30_五轮实测_2026-12-22_214253.md</code></p>
+      <p style="margin:0 0 6px;"><strong>三项形式优化</strong>：地图 <code>public/assets/03_思想星海地图.webp</code>、云鲸状态 <code>public/assets/41–45_状态_*.webp</code>、<code>public/app.js</code>（setWhaleState / presentationMode）、<code>lib/prompts-core.js</code>（BRIEF_RULE）、<code>scripts/test-t30-online.mjs --presentation</code></p>
       <p style="margin:0 0 6px;"><strong>项目与更新</strong>：<code>qa-assistant/README.md</code> · <code>qa-assistant/LIVE-LINK.md</code> · <code>qa-assistant/docs/项目全景说明与后续指南.md</code></p>
       <p style="margin:0;"><strong>材料来源</strong>：C 提供的高校 AI 治理测试题（T-21–T-30）、31 题审核记录与《共同汇报策划与开发对齐指南》；A 的 10 题与 F1/F2 待并入。</p>
     </div>

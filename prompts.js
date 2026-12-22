@@ -8,6 +8,6 @@ import { modeNames } from './config.js';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const BASE_PROMPT = fs.readFileSync(path.join(__dirname, 'prompts', 'system-prompt-base.md'), 'utf8');
 
-export function buildSystemPrompt({ mode = 'auto', roles = [], entries = [] }) {
-  return buildPrompt({ basePrompt: BASE_PROMPT, mode, roles, entries, modeNames });
+export function buildSystemPrompt({ mode = 'auto', roles = [], entries = [], presentationMode = false }) {
+  return buildPrompt({ basePrompt: BASE_PROMPT, mode, roles, entries, modeNames, presentationMode });
 }

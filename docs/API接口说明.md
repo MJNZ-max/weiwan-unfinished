@@ -63,7 +63,8 @@ curl https://weiwan-unfinished.netlify.app/api/health
     { "role": "user", "content": "法默尔《公共行政的语言》初版于哪一年？" }
   ],
   "mode": "knowledge",
-  "roles": []
+  "roles": [],
+  "presentationMode": false
 }
 ```
 
@@ -74,6 +75,7 @@ curl https://weiwan-unfinished.netlify.app/api/health
 | `messages` | 是 | 对话历史，按时间顺序；只接受 `user` 与 `assistant` 两种 role；最后一条必须是 `user`。每条最多 4000 字符，服务端只保留最近 12 条。多轮对话就把之前所有轮次按顺序带回来（同一个案例的连续追问）。 |
 | `mode` | 否 | 探索空间：`auto`（默认，按问题意图路由）、`knowledge`、`discourse`、`roundtable`、`resonance`；不合法时回退 `auto`。 |
 | `roles` | 否 | 仅 `roundtable` 使用：用户补充的圆桌角色名数组（如 `["困难学生","资助中心教师","算法工程师","学生代表"]`），最多 8 个。 |
+| `presentationMode` | 否 | 布尔，默认 `false`。为 `true` 时在系统提示词末尾追加“课堂演示模式”简明规则（知识解释约 200–300 字、文本分析约 250–350 字、圆桌/理论比较约 300–400 字、质疑复核约 200–300 字），保留证据与不确定性；不改变其他字段与 SSE 格式。仅 `true` 生效，字符串等其它值按 `false` 处理。 |
 | `newChat` | 否 | 前端标记位；服务端不读取，新对话只需发送新的 `messages` 数组。 |
 
 响应：`200 OK`，`Content-Type: text/event-stream; charset=utf-8`，流式 SSE。第一帧是自定义的 `weiwan_meta`，随后是 DeepSeek 兼容的 `data: {"choices":[{"delta":{"content":"..."}}]}` 片段，结束帧为上游的 `data: [DONE]`：
@@ -178,7 +180,7 @@ curl -N https://weiwan-unfinished.netlify.app/api/chat \
   - `roundtable`：`围绕“AI 摄像头用于公共自习室占座管理”开一次众声圆桌。`（可加 `roles`）
   - `resonance`：`用四个理论框架比较“12345 热线接诉即办”考核机制。`
   - `auto`：试试错误前提问题，观察是否先纠偏（如“哈贝马斯为什么是后现代公共行政学的主要创始人？”）。
-- 多轮测试（如 T-30 五轮）：每次请求都把完整历史（user/assistant 交替）放在 `messages` 里；`mode` 可逐轮切换；圆桌轮可带 `roles`。
+- 多轮测试（如 T-30 五轮）：每次请求都把完整历史（user/assistant 交替）放在 `messages` 里；`mode` 可逐轮切换；圆桌轮可带 `roles`；课堂演示/简明回答可加 `"presentationMode": true`（`node scripts/test-t30-online.mjs --presentation` 会自动带上并记录完整耗时与是否收到 `[DONE]`）。
 - 观察点：`weiwan_meta.retrieved` 是否命中了相关条目；回答中是否用「【文献观点】（Qxxx，已修订/待核初稿）」标注依据；对未覆盖的年份/页码是否如实标注【尚待核实】/“未查到原著页码”；话语解构是否拒绝打分、不推断起草者真实动机；圆桌是否声明【模拟情境】并列出缺席者；思想回响是否不假扮学者本人、不预设后现代必胜。
 - 请勿把真实学生姓名、学号、联系方式等个人敏感信息贴进问题；课程测试适度调用，避免耗尽每日额度。
 

@@ -243,9 +243,10 @@ async function handleChat(req, res) {
   const roles = Array.isArray(payload.roles)
     ? payload.roles.map((r) => String(r).trim()).filter(Boolean).slice(0, 8)
     : [];
+  const presentationMode = payload.presentationMode === true;
   const question = messages[messages.length - 1].content;
   const matches = searchKnowledge(question, mode, config.knowledgeTopK);
-  const systemPrompt = buildSystemPrompt({ mode, roles, entries: matches });
+  const systemPrompt = buildSystemPrompt({ mode, roles, entries: matches, presentationMode });
 
   const body = {
     model: getModel(),

@@ -35,6 +35,14 @@
       <!-- 由 app.js 渲染 -->
     </nav>
 
+    <div class="prefs-row">
+      <label class="presentation-toggle" for="presentationToggle" title="课堂演示时打开：回答更简明，默认关闭">
+        <input type="checkbox" id="presentationToggle">
+        <span class="toggle-track" aria-hidden="true"></span>
+        <span class="toggle-text"><strong>课堂简明模式</strong><small>默认关闭 · 开启后回答更短，便于课堂演示</small></span>
+      </label>
+    </div>
+
     <div class="config-banner" id="configBanner" hidden>
       <strong>还差一步：</strong>
       <span id="configBannerLocal">服务端尚未配置 DeepSeek API Key。可以在 <a href="/setup">本机配置页面</a> 直接粘贴保存（仅本机可访问），或在 <code>qa-assistant/.env</code> 中填入 <code>DEEPSEEK_API_KEY=sk-…</code>，保存后刷新本页即可（无需重启服务）。</span>
@@ -69,6 +77,20 @@
           </div>
         </div>
 
+        <div class="world-map-section">
+          <div class="section-head">
+            <h3>思想星海地图</h3>
+            <p>点击地图上的岛屿，切换本轮的探索空间。对话记录不会被清空。</p>
+          </div>
+          <div class="world-map" id="worldMap">
+            <img class="world-map-image" src="/assets/03_思想星海地图.webp" alt="未完思想星海地图：知识星海、话语解构、众声圆桌、思想回响" width="1200" height="800" loading="lazy">
+            <button type="button" class="map-hot" data-map-mode="knowledge" style="left:28%;top:35%" aria-label="切换到知识星海" title="知识星海 · 星海藏书岛" aria-pressed="false"><span>知识星海</span></button>
+            <button type="button" class="map-hot" data-map-mode="discourse" style="left:79%;top:40%" aria-label="切换到话语解构" title="话语解构 · 碎语之境" aria-pressed="false"><span>话语解构</span></button>
+            <button type="button" class="map-hot" data-map-mode="roundtable" style="left:25%;top:70%" aria-label="切换到众声圆桌" title="众声圆桌 · 留席之岛" aria-pressed="false"><span>众声圆桌</span></button>
+            <button type="button" class="map-hot" data-map-mode="resonance" style="left:79%;top:73%" aria-label="切换到思想回响" title="思想回响 · 思想交汇之门" aria-pressed="false"><span>思想回响</span></button>
+          </div>
+        </div>
+
         <div class="section-head">
           <h3>四个探索空间</h3>
           <p>点选卡片，切换本轮的对话方式。</p>
@@ -98,6 +120,13 @@
     </main>
 
     <footer class="composer-wrap">
+      <aside class="whale-status" id="whaleStatus" aria-live="polite" aria-atomic="true">
+        <img class="whale-state-image" id="whaleStateImage" src="/assets/41_状态_陪伴.webp" alt="" width="96" height="96">
+        <div class="whale-state-copy">
+          <strong id="whaleStateTitle">陪伴 · 等你开口</strong>
+          <span id="whaleStateText">今天，想从哪里开始探索？</span>
+        </div>
+      </aside>
       <div class="composer-status" id="composerStatus" hidden>
         <span class="status-dot" aria-hidden="true"></span>
         <span id="composerStatusText">未完正在思考…</span>

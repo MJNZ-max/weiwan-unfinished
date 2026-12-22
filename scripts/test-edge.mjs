@@ -97,5 +97,46 @@ if (savedKey) {
   console.log('SKIP real chat: no DEEPSEEK_API_KEY in .env');
 }
 
+// 7) 课堂简明模式（presentationMode）：提示词开关与真实流式请求
+{
+  const { buildSystemPrompt, BRIEF_RULE } = await import('../lib/prompts-core.js');
+  const names = { auto: '自动探索', knowledge: '知识星海', discourse: '话语解构', roundtable: '众声圆桌', resonance: '思想回响' };
+  const pDefault = buildSystemPrompt({ basePrompt: 'BASE', mode: 'knowledge', modeNames: names });
+  const pBrief = buildSystemPrompt({ basePrompt: 'BASE', mode: 'knowledge', modeNames: names, presentationMode: true });
+  check('prompt default excludes brief rule', !pDefault.includes(BRIEF_RULE));
+  check('prompt presentationMode includes brief rule', pBrief.includes('课堂演示模式') && pBrief.includes('200–300字'));
+
+  if (savedKey) {
+    r = await handler(
+      req('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          mode: 'knowledge',
+          presentationMode: true,
+          messages: [{ role: 'user', content: '法默尔《公共行政的语言》初版于哪一年？' }],
+        }),
+      })
+    );
+    check('presentationMode stream 200 + SSE', r.status === 200 && (r.headers.get('content-type') || '').includes('text/event-stream'));
+    const text = await r.text();
+    let meta = null;
+    let answer = '';
+    for (const line of text.split('\n').filter((l) => l.startsWith('data:'))) {
+      const data = line.slice(5).trim();
+      if (!data || data === '[DONE]') continue;
+      try {
+        const p = JSON.parse(data);
+        if (p.weiwan_meta) meta = p.weiwan_meta;
+        else if (p.choices?.[0]?.delta?.content) answer += p.choices[0].delta.content;
+      } catch {}
+    }
+    check('presentationMode answer mentions 1995', answer.includes('1995'), answer.replace(/\s+/g, ' ').slice(0, 100));
+    check('presentationMode meta.retrieved present', Array.isArray(meta?.retrieved) && meta.retrieved.length > 0);
+  } else {
+    console.log('SKIP presentationMode real chat: no DEEPSEEK_API_KEY in .env');
+  }
+}
+
 console.log(`\n${failures === 0 ? 'ALL PASS' : failures + ' FAILED'}`);
 process.exit(failures === 0 ? 0 : 1);

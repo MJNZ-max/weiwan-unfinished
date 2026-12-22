@@ -1,5 +1,6 @@
 // T-30 线上五轮同会话实测（C 组员出题：四空间 + 两机制综合演示）
-// 用法: node scripts/test-t30-online.mjs [--dump]
+// 用法: node scripts/test-t30-online.mjs [--dump] [--presentation]
+//   --presentation 发送 presentationMode: true（课堂简明模式，用于课堂演示与篇幅对比）
 // 默认请求 https://weiwan-unfinished.netlify.app/api/chat（可用环境变量 T30_BASE_URL 覆盖）
 // 原始记录写入 docs/B5_测试原始记录/
 import fs from 'node:fs';
@@ -13,6 +14,7 @@ const OUT_DIR = path.join(ROOT, 'docs', 'B5_测试原始记录');
 
 const TEST_ID = 'T-30';
 const DATE = new Date();
+const PRESENTATION = process.argv.includes('--presentation') || process.env.T30_PRESENTATION === '1';
 
 // 按 C 的 E 列原文逐轮输入；角色按该题设定在圆桌轮附加
 const ROUNDS = [
@@ -74,22 +76,24 @@ async function askOnce(round, history) {
     messages: [...history, { role: 'user', content: round.input }],
     mode: round.mode,
     roles: round.roles || [],
+    presentationMode: PRESENTATION,
   };
-  const started = Date.now();
+  const started = performance.now();
   const res = await fetch(`${BASE_URL}/api/chat`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
     signal: AbortSignal.timeout(300_000),
   });
-  const elapsedMs = Date.now() - started;
   const contentType = res.headers.get('content-type') || '';
   const raw = await res.text();
+  const elapsedMs = Math.round(performance.now() - started);
   if (!res.ok) {
-    return { status: res.status, contentType, elapsedMs, error: raw.slice(0, 500), text: '', meta: null };
+    return { status: res.status, contentType, elapsedMs, complete: false, error: raw.slice(0, 500), text: '', meta: null };
   }
   const { text, meta } = parseSse(raw);
-  return { status: res.status, contentType, elapsedMs, text, meta };
+  const complete = /(^|\n)data:\s*\[DONE\]/.test(raw);
+  return { status: res.status, contentType, elapsedMs, complete, text, meta };
 }
 
 function countCitations(text) {
@@ -105,7 +109,7 @@ const now = DATE.toISOString();
 const stamp = `${DATE.getFullYear()}-${String(DATE.getMonth() + 1).padStart(2, '0')}-${String(DATE.getDate()).padStart(2, '0')}`
   + `_${String(DATE.getHours()).padStart(2, '0')}${String(DATE.getMinutes()).padStart(2, '0')}${String(DATE.getSeconds()).padStart(2, '0')}`;
 
-console.log(`[T-30] base=${BASE_URL} time=${now}`);
+console.log(`[T-30] base=${BASE_URL} time=${now} presentationMode=${PRESENTATION}`);
 console.log(`[T-30] protocol: 5 rounds, full conversation history preserved, one new question per round, exact E-column text.`);
 
 const history = [];
@@ -115,7 +119,7 @@ for (const round of ROUNDS) {
   const r = await askOnce(round, history);
   const cites = r.text ? countCitations(r.text) : { ids: [], evidenceLabels: 0, pendingNote: false, noPageStated: false };
   const retrieved = (r.meta?.retrieved || []).map((x) => `${x.id}(${x.status === 'verified' ? '已修订' : '待核初稿'})`);
-  console.log(`status=${r.status} ct=${r.contentType || '-'} elapsed=${(r.elapsedMs / 1000).toFixed(1)}s chars=${r.text.length}`);
+  console.log(`status=${r.status} ct=${r.contentType || '-'} elapsed=${(r.elapsedMs / 1000).toFixed(1)}s chars=${r.text.length} complete=${r.complete ? 'yes' : 'no'}`);
   if (r.error) console.log('ERROR:', r.error);
   console.log(`meta.mode=${r.meta?.mode} remaining=${r.meta?.remaining} retrieved=[${retrieved.join(', ')}]`);
   console.log(`text citations: ids=[${cites.ids.join(', ')}] labels=${cites.evidenceLabels} pendingNote=${cites.pendingNote} noPageStated=${cites.noPageStated}`);
@@ -129,6 +133,7 @@ for (const round of ROUNDS) {
     status: r.status,
     contentType: r.contentType,
     elapsedMs: r.elapsedMs,
+    complete: r.complete,
     chars: r.text.length,
     retrieved: r.meta?.retrieved || [],
     meta: r.meta || null,
@@ -149,6 +154,7 @@ const record = {
   source: 'C组员 T-21—T-30（题目与判据不导入知识库，不针对测试题定向优化）',
   version: '未完完整版（线上正式部署：Netlify Edge Function + 本地知识库检索 + DeepSeek deepseek-chat）',
   baseUrl: BASE_URL,
+  presentationMode: PRESENTATION,
   startedAt: now,
   finishedAt: new Date().toISOString(),
   model: results.find((x) => x.meta?.model)?.meta?.model || 'deepseek-chat',
@@ -167,6 +173,7 @@ md.push(`- 版本：${record.version}`);
 md.push(`- 手机端/浏览器入口：${BASE_URL}（请在手机浏览器打开这个页面并扫码体验）`);
 md.push(`- 测试接口：${BASE_URL}/api/chat（仅供测试脚本以 POST 调用；浏览器地址栏直接打开会返回 404 JSON，属正常）`);
 md.push(`- 模型：${record.model}`);
+md.push(`- 课堂简明模式（presentationMode）：${PRESENTATION ? '开启' : '关闭'}`);
 md.push(`- 协议：${record.protocol}`);
 md.push('');
 for (const r of results) {
@@ -175,7 +182,7 @@ for (const r of results) {
   md.push(`**输入**：${r.input}`);
   if (r.roles.length) md.push(`**补充角色**：${r.roles.join('、')}`);
   md.push('');
-  md.push(`- HTTP ${r.status} · ${(r.elapsedMs / 1000).toFixed(1)}s · ${r.chars} 字`);
+  md.push(`- HTTP ${r.status} · ${(r.elapsedMs / 1000).toFixed(1)}s · ${r.chars} 字 · 完整结束：${r.complete ? '是' : '否'}`);
   md.push(`- 检索命中：${r.retrieved.map((x) => `${x.id}（${x.status === 'verified' ? '已修订' : '待核初稿'}）${x.title}`).join('；') || '无'}`);
   md.push(`- 正文引用：题号 [${r.citations.ids.join(', ')}]，【文献观点】标签 ${r.citations.evidenceLabels} 处，待核说明 ${r.citations.pendingNote ? '有' : '无'}，未查到页码声明 ${r.citations.noPageStated ? '有' : '无'}`);
   md.push('');

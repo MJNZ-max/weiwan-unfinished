@@ -19,6 +19,12 @@ const els = {
   rolesInput: $('rolesInput'),
   conversation: $('conversation'),
   messages: $('messages'),
+  presentationToggle: $('presentationToggle'),
+  worldMap: $('worldMap'),
+  whaleStatus: $('whaleStatus'),
+  whaleStateImage: $('whaleStateImage'),
+  whaleStateTitle: $('whaleStateTitle'),
+  whaleStateText: $('whaleStateText'),
   composerStatus: $('composerStatus'),
   composerStatusText: $('composerStatusText'),
   statusStop: $('statusStop'),
@@ -35,6 +41,31 @@ let conversation = [];
 let controller = null;
 let streaming = false;
 let composing = false;
+let pendingWhaleState = null; // 由操作芯片触发、等待随提问发送时生效的状态
+
+const WHALE_STATES = {
+  idle: { img: '/assets/41_状态_陪伴.webp', title: '陪伴 · 等你开口', text: '今天，想从哪里开始探索？' },
+  explore: { img: '/assets/42_状态_探索.webp', title: '探索 · 寻找线索', text: '正在寻找相关的思想线索……' },
+  think: { img: '/assets/43_状态_思考.webp', title: '思考 · 换个角度', text: '试着从不同角度理解这个问题……' },
+  listen: { img: '/assets/44_状态_倾听.webp', title: '倾听 · 还有谁在说', text: '还有哪些声音值得被听见？' },
+  sail: { img: '/assets/45_状态_启航.webp', title: '启航 · 继续出发', text: '答案还没有结束，我们继续出发。' },
+};
+
+// 模式对应的真实处理状态（界面反馈，不代表模型内部过程）
+const MODE_STATE = {
+  knowledge: 'explore',
+  discourse: 'think',
+  roundtable: 'listen',
+  resonance: 'think',
+  auto: 'think',
+};
+
+function setWhaleState(key) {
+  const state = WHALE_STATES[key] || WHALE_STATES.idle;
+  if (els.whaleStateImage) els.whaleStateImage.src = state.img;
+  if (els.whaleStateTitle) els.whaleStateTitle.textContent = state.title;
+  if (els.whaleStateText) els.whaleStateText.textContent = state.text;
+}
 
 const PREFILL = {
   challenge: '我想质疑你刚才的回答：',
@@ -259,16 +290,29 @@ function parseRoles() {
     .slice(0, 8);
 }
 
-function setMode(next) {
+function setMode(next, { previewWhale = true } = {}) {
   mode = next;
   for (const tab of els.modebar.querySelectorAll('.mode-tab')) {
-    tab.classList.toggle('is-active', tab.dataset.mode === mode);
+    const on = tab.dataset.mode === mode;
+    tab.classList.toggle('is-active', on);
+    tab.setAttribute('aria-pressed', on ? 'true' : 'false');
   }
   for (const card of els.spaceGrid.querySelectorAll('.space-card')) {
-    card.classList.toggle('is-active', card.dataset.mode === mode);
+    const on = card.dataset.mode === mode;
+    card.classList.toggle('is-active', on);
+    card.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  if (els.worldMap) {
+    for (const hot of els.worldMap.querySelectorAll('.map-hot')) {
+      const on = hot.dataset.mapMode === mode;
+      hot.classList.toggle('is-active', on);
+      hot.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
   }
   els.rolesPanel.hidden = mode !== 'roundtable';
   renderSamples();
+  // 选择空间时预览对应状态；首页初始加载不预览，保持“陪伴”
+  if (previewWhale && !streaming) setWhaleState(MODE_STATE[mode] || 'think');
 }
 
 function renderModes() {
@@ -332,7 +376,8 @@ function applyConfig() {
     cloudBanner.hidden = isLocal;
   }
   renderModes();
-  setMode('auto');
+  setMode('auto', { previewWhale: false });
+  setWhaleState('idle');
 }
 
 // ---------- Messages ----------
@@ -349,6 +394,8 @@ function appendUser(text) {
 const msgStates = new WeakMap();
 
 function createAssistantShell() {
+  const stateKey = MODE_STATE[mode] || 'think';
+  const thinkingImg = WHALE_STATES[stateKey]?.img || WHALE_STATES.explore.img;
   const row = document.createElement('div');
   row.className = 'msg msg-assistant';
   row.innerHTML = `
@@ -356,7 +403,7 @@ function createAssistantShell() {
     <div class="assistant-col">
       <div class="assistant-card">
         <div class="thinking">
-          <img src="/assets/42_状态_探索.webp" alt="">
+          <img src="${thinkingImg}" alt="">
           <span>未完正在检索课程知识库，组织回答</span>
           <span class="thinking-dots"><span></span><span></span><span></span></span>
         </div>
@@ -552,6 +599,10 @@ async function consumeStream(resp, state) {
 async function ask(rawText) {
   const text = String(rawText || '').trim();
   if (!text || streaming) return;
+  // 开始处理：按追问类型 / 当前探索空间展示真实对应的状态
+  const startState = pendingWhaleState || MODE_STATE[mode] || 'think';
+  pendingWhaleState = null;
+  setWhaleState(startState);
   els.stage.classList.add('chatting');
   els.welcome.setAttribute('aria-hidden', 'true');
 
@@ -574,6 +625,7 @@ async function ask(rawText) {
         messages: conversation.slice(-12),
         mode,
         roles: mode === 'roundtable' ? parseRoles() : [],
+        presentationMode: Boolean(els.presentationToggle && els.presentationToggle.checked),
       }),
       signal: controller.signal,
     });
@@ -633,6 +685,8 @@ async function ask(rawText) {
     }
   } finally {
     controller = null;
+    pendingWhaleState = null;
+    setWhaleState('idle');
     setStreamingUI(false);
     if (state.meta && state.started) renderMeta(state);
   }
@@ -649,6 +703,8 @@ function newConversation() {
   els.stage.classList.remove('chatting');
   els.welcome.removeAttribute('aria-hidden');
   els.rolesInput.value = '';
+  pendingWhaleState = null;
+  setWhaleState('idle');
   window.scrollTo({ top: 0, behavior: 'auto' });
   els.questionInput.focus();
 }
@@ -669,6 +725,7 @@ els.messages.addEventListener('click', (e) => {
     const state = msgStates.get(msg);
     if (!state) return;
     renderEvidence(state, state.evidenceEl.hidden);
+    if (!streaming) setWhaleState('explore');
     return;
   }
   const action = e.target.closest('.action-chip');
@@ -679,10 +736,18 @@ els.messages.addEventListener('click', (e) => {
     const key = action.dataset.action;
     if (key === 'evidence') {
       renderEvidence(state, state.evidenceEl.hidden);
+      if (!streaming) setWhaleState('explore');
       return;
     }
     const prefill = PREFILL[key];
     if (prefill) {
+      if (key === 'challenge') {
+        pendingWhaleState = 'listen';
+        if (!streaming) setWhaleState('listen');
+      } else {
+        pendingWhaleState = null;
+        if (!streaming) setWhaleState('sail');
+      }
       els.questionInput.value = prefill;
       autoResize();
       els.questionInput.focus();
@@ -690,6 +755,15 @@ els.messages.addEventListener('click', (e) => {
     }
   }
 });
+
+// 地图热区：与顶部导航、卡片同步；处理中不允许切换空间；不清空对话
+if (els.worldMap) {
+  els.worldMap.addEventListener('click', (e) => {
+    const hot = e.target.closest('.map-hot');
+    if (!hot || streaming) return;
+    setMode(hot.dataset.mapMode);
+  });
+}
 
 els.composer.addEventListener('submit', (e) => {
   e.preventDefault();

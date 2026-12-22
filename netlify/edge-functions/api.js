@@ -148,6 +148,7 @@ async function handleChat(request) {
   const roles = Array.isArray(payload.roles)
     ? payload.roles.map((r) => String(r).trim()).filter(Boolean).slice(0, 8)
     : [];
+  const presentationMode = payload.presentationMode === true;
   const question = messages[messages.length - 1].content;
   const matches = searchInIndex(knowledge, question, mode, config.knowledgeTopK);
   const systemPrompt = buildSystemPrompt({
@@ -156,6 +157,7 @@ async function handleChat(request) {
     roles,
     entries: matches,
     modeNames,
+    presentationMode,
   });
 
   const body = {
