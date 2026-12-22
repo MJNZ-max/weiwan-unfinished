@@ -1,0 +1,21 @@
+# Render Blueprint：把「未完 UNFINISHED」问答助手部署为免费常驻 Web 服务
+# 用法：在 Render Dashboard -> New -> Blueprint，选择这个仓库即可自动读取本文件。
+# DEEPSEEK_API_KEY 使用 sync:false，部署时由你在 Render 网页上手动填入，不会写进仓库。
+services:
+  - type: web
+    name: weiwan-unfinished
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: DEEPSEEK_API_KEY
+        sync: false
+      - key: DEEPSEEK_MODEL
+        value: deepseek-chat
+      - key: DAILY_QUESTION_LIMIT
+        value: "120"
+      - key: NODE_VERSION
+        value: "22"

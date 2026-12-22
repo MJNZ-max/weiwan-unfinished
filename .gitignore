@@ -1,0 +1,7 @@
+.env
+node_modules/
+tools/package/
+tools/pngjs/
+tools/*.tgz
+tools/cloudflared*.exe
+.shots/

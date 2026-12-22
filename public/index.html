@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F6EEE3">
+  <meta name="description" content="未完 UNFINISHED——厦门大学《公共管理学说史》第 8 组打造的后现代公共行政学思想探索伙伴。答案有边界，思想无终点。">
+  <title>未完 UNFINISHED · 后现代公共行政学思想探索伙伴</title>
+  <link rel="icon" type="image/webp" href="/assets/02_品牌艺术主标.webp">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-logo" src="/assets/02_品牌艺术主标.webp" alt="未完 UNFINISHED 品牌主标" width="52" height="52">
+        <div class="brand-text">
+          <h1 class="brand-name">未完 <span>UNFINISHED</span></h1>
+          <p class="brand-tag" id="brandTag">答案有边界，思想无终点</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="course-badge" id="courseBadge">
+          <span class="course-line" id="courseLine">厦门大学《公共管理学说史》</span>
+          <span class="course-sep" aria-hidden="true"></span>
+          <span class="group-line" id="groupLine">第 8 组</span>
+        </div>
+        <button type="button" class="new-chat" id="newChatButton" title="开始新的探索">
+          <span aria-hidden="true">＋</span> 新对话
+        </button>
+      </div>
+    </header>
+
+    <nav class="modebar" id="modebar" aria-label="选择探索空间">
+      <!-- 由 app.js 渲染 -->
+    </nav>
+
+    <div class="config-banner" id="configBanner" hidden>
+      <strong>还差一步：</strong>服务端尚未配置 DeepSeek API Key。可以在 <a href="/setup">本机配置页面</a> 直接粘贴保存（仅本机可访问），或在 <code>qa-assistant/.env</code> 中填入 <code>DEEPSEEK_API_KEY=sk-…</code>，保存后刷新本页即可（无需重启服务）。
+    </div>
+
+    <main class="stage" id="stage">
+      <section class="welcome" id="welcome">
+        <div class="hero">
+          <div class="hero-art">
+            <div class="hero-ring" aria-hidden="true"></div>
+            <img class="hero-whale" src="/assets/01_云鲸原图.webp" alt="云端星环中的云鲸" width="320" height="320">
+          </div>
+          <div class="hero-copy">
+            <p class="hero-kicker">后现代公共行政学 · 思想探索伙伴</p>
+            <h2 class="hero-title">你好，<br>我是未完。</h2>
+            <p class="hero-opening" id="openingText">答案有边界，思想无终点。</p>
+            <div class="hero-facts">
+              <div class="fact">
+                <span class="fact-num" id="kbTotal">—</span>
+                <span class="fact-label">课程知识库条目</span>
+              </div>
+              <div class="fact">
+                <span class="fact-num" id="kbVerified">—</span>
+                <span class="fact-label">已修订条目</span>
+              </div>
+              <div class="fact">
+                <span class="fact-num">4</span>
+                <span class="fact-label">探索空间</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <h3>四个探索空间</h3>
+          <p>点选卡片，切换本轮的对话方式。</p>
+        </div>
+        <div class="space-grid" id="spaceGrid">
+          <!-- 由 app.js 渲染 -->
+        </div>
+
+        <div class="section-head samples-head">
+          <h3>可以从这里开始</h3>
+          <p id="samplesHint">点击任意问题，未完会带着课程知识库来回答。</p>
+        </div>
+        <div class="samples" id="samples">
+          <!-- 由 app.js 渲染 -->
+        </div>
+
+        <div class="roles-panel" id="rolesPanel" hidden>
+          <label class="roles-label" for="rolesInput">邀请谁坐上圆桌？<span>可选</span></label>
+          <input type="text" id="rolesInput" class="roles-input" placeholder="例如：社区书记、电梯安装公司、低楼层租户、附近商铺老板" maxlength="120" autocomplete="off">
+          <p class="roles-hint">贴心的补充角色会优先进入【模拟情境】的圆桌讨论。</p>
+        </div>
+      </section>
+
+      <section class="conversation" id="conversation" aria-live="polite">
+        <div class="messages" id="messages"></div>
+      </section>
+    </main>
+
+    <footer class="composer-wrap">
+      <div class="composer-status" id="composerStatus" hidden>
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="composerStatusText">未完正在思考…</span>
+        <button type="button" class="status-stop" id="statusStop">停止</button>
+      </div>
+      <form class="composer" id="composer">
+        <textarea id="questionInput" name="question" rows="1" maxlength="4000" placeholder="向未完提问，或粘贴一段政策文本…" aria-label="输入你的问题" autocomplete="off"></textarea>
+        <button type="submit" class="send-button" id="sendButton" aria-label="发送问题">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4.5 12 19 4.8c.7-.3 1.4.4 1.1 1.1L13 20.5c-.3.7-1.3.7-1.6 0l-2.1-5.2L4.5 13.2c-.7-.3-.7-1.3 0-1.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9.3 14.6 4.6-4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <span class="send-label">发送</span>
+        </button>
+      </form>
+      <div class="composer-note">
+        <span>回答会标注证据与边界，重要内容请以原著和实地调研为准。</span>
+        <span class="kbd-hint"><kbd>Enter</kbd> 发送 · <kbd>Shift</kbd>+<kbd>Enter</kbd> 换行</span>
+      </div>
+    </footer>
+  </div>
+  <noscript>「未完 UNFINISHED」需要启用 JavaScript 才能运行。</noscript>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

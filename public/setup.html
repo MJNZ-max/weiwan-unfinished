@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>配置 API Key · 未完 UNFINISHED</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="setup-page">
+    <div class="setup-shell">
+      <header class="setup-brand">
+        <img src="/assets/02_品牌艺术主标.webp" alt="" width="44" height="44" />
+        <div>
+          <strong>未完 UNFINISHED</strong>
+          <span>本机配置</span>
+        </div>
+      </header>
+
+      <main class="setup-card">
+        <h1>填入 DeepSeek API Key</h1>
+        <p class="setup-desc">
+          Key 只保存在这台电脑的 <code>qa-assistant/.env</code> 文件里，不会进入网页源码，也不会展示给访客。
+          保存后回到问答页面刷新，即可开始提问。
+        </p>
+
+        <form id="setupForm" novalidate>
+          <label class="setup-label" for="keyInput">DEEPSEEK_API_KEY</label>
+          <div class="setup-input-row">
+            <input
+              id="keyInput"
+              type="password"
+              autocomplete="off"
+              spellcheck="false"
+              autocapitalize="off"
+              placeholder="sk-… 粘贴完整 Key"
+              aria-describedby="setupMessage"
+            />
+            <button type="button" id="toggleKey" class="setup-toggle" aria-label="显示或隐藏 Key">显示</button>
+          </div>
+          <button type="submit" id="saveKeyButton" class="setup-save">保存到 .env</button>
+        </form>
+
+        <p class="setup-msg" id="setupMessage" role="status" aria-live="polite"></p>
+
+        <p class="setup-alt">
+          这里打不开或保存失败？也可以用记事本直接打开
+          <code>C:\Users\ASUS\Documents\deepseek-harness\default-workspace\qa-assistant\.env</code>，在
+          <code>DEEPSEEK_API_KEY=</code> 后面粘贴 Key，保存后刷新问答页面。
+        </p>
+
+        <a class="setup-back" href="/">← 返回问答页面</a>
+      </main>
+    </div>
+
+    <script src="/setup.js"></script>
+  </body>
+</html>
