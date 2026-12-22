@@ -7,7 +7,8 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "build:edge": "node scripts/build-edge-data.mjs"
+    "build:edge": "node scripts/build-edge-data.mjs",
+    "selftest": "node scripts/api-selftest.mjs"
   },
   "engines": {
     "node": ">=18"

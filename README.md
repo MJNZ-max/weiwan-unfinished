@@ -63,6 +63,8 @@ qa-assistant/
 
 ## 接口
 
+完整接口文档（请求字段、SSE 帧格式、错误码、curl/Node 示例、测试建议）：[`docs/API接口说明.md`](docs/API接口说明.md)。
+
 | 方法 | 路径 | 说明 |
 | --- | --- | --- |
 | GET | `/api/health` | 服务状态、是否已配置 Key、知识库统计 |
@@ -72,6 +74,23 @@ qa-assistant/
 本地 Node 服务另有 `POST /api/setup`（仅本机回环地址可用，用于把 Key 写入 `.env`）；Netlify Edge 版本禁用该接口（公网部署请在站点环境变量中配置 Key）。
 
 错误约定：未配置 Key → 503；上游 401/402/429 等 → 中文错误提示；每分钟超过 20 次或全站每日额度用完 → 429。
+
+### 给同学/老师的快速测试
+
+```bash
+# 线上自测（无需 API Key，会消耗 1 次每日额度）：
+node scripts/api-selftest.mjs
+# 或 npm run selftest
+# 或指定地址：
+node scripts/api-selftest.mjs https://weiwan-unfinished.netlify.app
+```
+
+也可以直接用 `curl`/`fetch` 按 [`docs/API接口说明.md`](docs/API接口说明.md) 中的最小示例调用 `https://weiwan-unfinished.netlify.app/api/chat`。
+
+### 源码分发
+
+- GitHub 仓库：<https://github.com/MJNZ-max/weiwan-unfinished>
+- 离线压缩包（只含已提交文件，不含 `.env` 与密钥）：在 `qa-assistant/` 执行 `git archive --format=zip -o dist/weiwan-unfinished-source-<commit>.zip HEAD`；本机已生成的包位于 `dist/`（该目录不入库，见 `.gitignore`）。
 
 ## 内容来源与边界
 
