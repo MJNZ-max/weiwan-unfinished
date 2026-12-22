@@ -130,6 +130,7 @@ node scripts/test-edge.mjs
 ### 需要注意
 
 - **额度保护**：API Key 只存在 Netlify 站点环境变量中。单个 IP 每分钟最多 20 次提问，全站每日上限由 `DAILY_QUESTION_LIMIT` 控制（默认 120 次），超过后返回「今天的提问额度已经用完啦」。边缘函数按实例运行，限流/每日计数是每个实例各自的内存计数（尽力而为，不是跨实例全局精确计数）。
+- **新项目默认私有**：Netlify 对新建团队/项目默认开启私有可见性，访问会返回 401 并要求登录 Netlify。部署成功后请在 **Project configuration → General → Visitor access → Project visibility** 把 Production（以及需要的话 Previews）改为 **Public** 并保存。
 - **公网不可写配置**：`POST /api/setup` 在 Edge 版本直接返回 403；`/setup` 与 `/setup.html` 在 `netlify.toml` 中被重定向到首页。修改 Key 请到 Netlify 站点 **Site configuration → Environment variables**，保存后触发重新部署（Deploys → Trigger deploy → Clear cache and deploy site）。
 - **Render 方案说明**：之前尝试的 Render Blueprint 对部分账号要求填写付款信息（Add card），因此改用 Netlify；原 `render.yaml` 已移除。
 - 已测试通过的场景：知识星海事实题（含待核标注）、错误前提示例、话语解构、众声圆桌（含补充角色）、思想回响四框架对比、本地 Node 版与 Edge handler 版流式问答。
