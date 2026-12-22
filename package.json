@@ -6,7 +6,8 @@
   "description": "未完 UNFINISHED：厦门大学《公共管理学说史》第 8 组网页问答助手（零依赖 Node 后端 + 本地课程知识库检索 + DeepSeek API）",
   "scripts": {
     "start": "node server.js",
-    "dev": "node --watch server.js"
+    "dev": "node --watch server.js",
+    "build:edge": "node scripts/build-edge-data.mjs"
   },
   "engines": {
     "node": ">=18"

@@ -1,0 +1,22 @@
+# Netlify 配置（免绑卡常驻部署）
+# 前端 public/ 由 CDN 直接托管；/api/* 交给 Netlify Edge Function（Deno，支持 SSE 流式）。
+[build]
+  publish = "public"
+  command = "node scripts/build-edge-data.mjs"
+
+[[edge_functions]]
+  function = "api"
+  path = "/api/*"
+
+# 公网部署时关闭本机配置页入口（Key 在 Netlify 站点环境变量里配置）
+[[redirects]]
+  from = "/setup"
+  to = "/"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/setup.html"
+  to = "/"
+  status = 302
+  force = true

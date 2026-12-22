@@ -36,7 +36,9 @@
     </nav>
 
     <div class="config-banner" id="configBanner" hidden>
-      <strong>还差一步：</strong>服务端尚未配置 DeepSeek API Key。可以在 <a href="/setup">本机配置页面</a> 直接粘贴保存（仅本机可访问），或在 <code>qa-assistant/.env</code> 中填入 <code>DEEPSEEK_API_KEY=sk-…</code>，保存后刷新本页即可（无需重启服务）。
+      <strong>还差一步：</strong>
+      <span id="configBannerLocal">服务端尚未配置 DeepSeek API Key。可以在 <a href="/setup">本机配置页面</a> 直接粘贴保存（仅本机可访问），或在 <code>qa-assistant/.env</code> 中填入 <code>DEEPSEEK_API_KEY=sk-…</code>，保存后刷新本页即可（无需重启服务）。</span>
+      <span id="configBannerCloud" hidden>服务端尚未配置 DeepSeek API Key。请在 Netlify 站点设置 → Environment variables 中添加 <code>DEEPSEEK_API_KEY</code>，保存后重新部署或刷新本页。</span>
     </div>
 
     <main class="stage" id="stage">

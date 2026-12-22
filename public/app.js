@@ -324,6 +324,13 @@ function applyConfig() {
     els.kbVerified.textContent = cfg.knowledge.verified ?? '—';
   }
   if (els.configBanner) els.configBanner.hidden = Boolean(cfg.configured);
+  const isLocal = ['localhost', '127.0.0.1', '[::1]', '::1'].includes(location.hostname);
+  const localBanner = $('configBannerLocal');
+  const cloudBanner = $('configBannerCloud');
+  if (localBanner && cloudBanner) {
+    localBanner.hidden = !isLocal;
+    cloudBanner.hidden = isLocal;
+  }
   renderModes();
   setMode('auto');
 }
