@@ -139,3 +139,11 @@ node scripts/test-edge.mjs
 
 - `public/setup.html` + `public/setup.js`：本机录入 Key 页面，`POST /api/setup` 只允许 Host 为 `localhost/127.0.0.1` 且来源为回环地址的请求；已配置后返回 409 锁定。仅本地 Node 服务可用。
 - `tools/make-qr.mjs`：用 `tools/` 下的 `qrcode-generator` 与 `pngjs` 生成 `qr.png` / `qr.svg`。
+
+## 成果展示与测试记录
+
+- `docs/成果展示/成果展示.html`：可直接用浏览器打开的 B 部分成果展示页（含在线链接与二维码、T-30 五轮真实演示摘录、测试评分、迭代记录、真实截图与材料索引）；同目录有 `截图/`、`qr.png`、`qr.svg`。小组材料副本在 `weiwan_deepseek_harness/docs/成果展示/`。
+- `docs/B5_测试原始记录/`：T-30 五轮线上实测的 v1（14:57）与 v2（15:06）原始 JSON/可读 Markdown；工作簿中引用的文件同存于 `weiwan_deepseek_harness/eval/B5_测试原始记录/`。
+- `docs/项目全景说明与后续指南.md`：项目决策链、文件地图、限制与改进路线，第九节记录了 2026-12-22 B 部分完成情况（B1 知识库回填与 29 题审核记录、B5 T-30 实测与评分、B3 上线验证）。
+- `scripts/test-t30-online.mjs`：可重复运行的线上 T-30 五轮同会话测试脚本（默认请求 `https://weiwan-unfinished.netlify.app`，可用 `T30_BASE_URL` 覆盖）。
+- `scripts/capture-showcase.mjs`：用无头 Edge/Chrome（CDP）截取线上站点真实截图的脚本；沙箱环境需完整访问权限；运行后 `.edge-profile/` 已清理，如再次运行请自行删除。

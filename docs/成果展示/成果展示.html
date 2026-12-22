@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>未完 UNFINISHED · 第8组 B 部分成果展示</title>
+<style>
+  :root {
+    --paper: #f6eee3;
+    --paper-2: #fbf7f0;
+    --ink: #34364d;
+    --ink-soft: #5c5f78;
+    --blue: #667ca9;
+    --blue-deep: #4a5f8c;
+    --gold: #c9a061;
+    --gold-soft: #ead7b4;
+    --lav: #b5a8c5;
+    --line: rgba(52, 54, 77, 0.14);
+    --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", SimSun, Georgia, serif;
+    --sans: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background:
+      radial-gradient(1200px 600px at 12% -8%, rgba(102, 124, 169, 0.14), transparent 60%),
+      radial-gradient(900px 500px at 95% 8%, rgba(201, 160, 97, 0.18), transparent 55%),
+      var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--blue-deep); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px 64px; }
+  /* ---- hero ---- */
+  .hero {
+    display: grid;
+    grid-template-columns: 1.35fr 0.65fr;
+    gap: 32px;
+    align-items: center;
+    padding: 40px 0 26px;
+    border-bottom: 1px solid var(--line);
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 13px; letter-spacing: 0.16em; color: var(--gold);
+    text-transform: uppercase; margin: 0 0 14px;
+  }
+  .eyebrow::before { content: ""; width: 26px; height: 1px; background: var(--gold); display: inline-block; }
+  h1 {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: clamp(34px, 5vw, 56px);
+    line-height: 1.18;
+    letter-spacing: 0.02em;
+    margin: 0 0 12px;
+  }
+  h1 .thin { color: var(--blue-deep); font-weight: 400; }
+  .subtitle { font-size: 17px; color: var(--ink-soft); margin: 0 0 8px; }
+  .tagline { font-family: var(--serif); font-size: 15px; color: var(--gold); margin: 0; }
+  .hero-card {
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px;
+    text-align: center;
+    box-shadow: 0 18px 40px -28px rgba(52, 54, 77, 0.45);
+  }
+  .hero-card .qr { width: 100%; max-width: 180px; height: auto; display: block; margin: 0 auto 8px; border-radius: 8px; }
+  .hero-card .qr-cap { font-size: 12px; color: var(--ink-soft); margin: 0; word-break: break-all; }
+  /* ---- section ---- */
+  section { padding: 34px 0 0; }
+  .sec-label {
+    display: flex; align-items: baseline; gap: 12px; margin: 0 0 14px;
+  }
+  .sec-no { font-family: var(--serif); color: var(--gold); font-size: 20px; }
+  h2 { font-family: var(--serif); font-size: 25px; margin: 0; letter-spacing: 0.02em; }
+  .sec-note { font-size: 13px; color: var(--ink-soft); margin: 2px 0 16px; }
+  p { margin: 0 0 12px; }
+  /* ---- cards ---- */
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .card {
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px 16px 14px;
+  }
+  .card h3 { margin: 0 0 4px; font-family: var(--serif); font-size: 17px; }
+  .card .k { font-size: 12px; color: var(--gold); letter-spacing: 0.08em; }
+  .card p { font-size: 13.5px; color: var(--ink-soft); margin: 6px 0 0; line-height: 1.7; }
+  .pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+  .pillar { padding: 16px 18px; border-radius: 14px; background: rgba(255,255,255,.55); border: 1px solid var(--line); }
+  .pillar h3 { margin: 0 0 6px; font-size: 16px; }
+  .pillar p { margin: 0; font-size: 13.5px; color: var(--ink-soft); }
+  .tag {
+    display: inline-block; padding: 2px 9px; border-radius: 999px;
+    font-size: 12px; border: 1px solid var(--line); background: #fff; color: var(--ink-soft);
+    margin-right: 6px; white-space: nowrap;
+  }
+  .tag.gold { background: #fbf3e4; border-color: #e2cba2; color: #8a6a2e; }
+  .tag.blue { background: #eef2f9; border-color: #cbd6ea; color: #3f5688; }
+  .tag.rose { background: #f7eef0; border-color: #e4c8cf; color: #8c4a5a; }
+  /* ---- link box ---- */
+  .linkbox {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+    background: linear-gradient(135deg, rgba(102,124,169,.12), rgba(201,160,97,.14));
+    border: 1px solid var(--line); border-radius: 16px; padding: 16px 20px;
+  }
+  .linkbox .url { font-weight: 700; font-size: 17px; word-break: break-all; }
+  .linkbox .hint { font-size: 13px; color: var(--ink-soft); flex-basis: 100%; margin: 0; }
+  /* ---- timeline ---- */
+  .round { display: grid; grid-template-columns: 140px 1fr; gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); }
+  .round:first-of-type { border-top: 0; }
+  .round .rl { font-family: var(--serif); font-size: 15px; color: var(--blue-deep); }
+  .round .rl small { display: block; font-family: var(--sans); font-size: 12px; color: var(--ink-soft); letter-spacing: 0.04em; }
+  .round h3 { margin: 0 0 4px; font-size: 16.5px; }
+  .round p { margin: 0 0 6px; font-size: 14px; color: var(--ink-soft); }
+  blockquote {
+    margin: 10px 0; padding: 8px 14px; border-left: 3px solid var(--gold);
+    background: rgba(251, 247, 240, 0.8); font-family: var(--serif); font-size: 14px; color: var(--ink);
+  }
+  /* ---- table ---- */
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: rgba(255,255,255,.6); border-radius: 12px; overflow: hidden; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: rgba(102,124,169,.10); font-weight: 700; color: var(--ink); white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  .num { text-align: center; font-variant-numeric: tabular-nums; font-weight: 700; }
+  .ok { color: #3d7a5c; font-weight: 700; }
+  .warn { color: #a8702e; font-weight: 700; }
+  /* ---- gallery ---- */
+  .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .gallery figure { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 16px 36px -28px rgba(52,54,77,.5); }
+  .gallery img { width: 100%; display: block; }
+  .gallery figcaption { font-size: 12.5px; color: var(--ink-soft); padding: 9px 12px; border-top: 1px solid var(--line); }
+  .gallery .wide { grid-column: 1 / -1; }
+  .gallery .phone { max-width: 360px; margin: 0 auto; }
+  /* ---- lists ---- */
+  ul.clean { margin: 6px 0 0; padding-left: 20px; }
+  ul.clean li { margin: 4px 0; font-size: 14px; }
+  .files { font-size: 13px; color: var(--ink-soft); background: rgba(255,255,255,.55); border: 1px dashed var(--line); border-radius: 12px; padding: 12px 16px; margin-top: 12px; }
+  .files code { font-size: 12.5px; color: var(--ink); background: rgba(52,54,77,.06); padding: 1px 5px; border-radius: 4px; word-break: break-all; }
+  footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--ink-soft); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; padding-top: 24px; }
+    .hero-card { max-width: 320px; }
+    .cards { grid-template-columns: 1fr 1fr; }
+    .pillars { grid-template-columns: 1fr; }
+    .gallery { grid-template-columns: 1fr; }
+    .round { grid-template-columns: 1fr; gap: 4px; }
+  }
+  @media print {
+    body { background: #fff; }
+    .hero { padding-top: 8px; }
+    section { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div>
+      <p class="eyebrow">厦门大学《公共管理学说史》· 第 8 组</p>
+      <h1>未完 <span class="thin">UNFINISHED</span><br>让AI的回答，也受理论约束</h1>
+      <p class="subtitle">B 部分成果展示 · 提示词与知识库接入、交互实现、线上发布与真实测试</p>
+      <p class="tagline">答案有边界，思想无终点。</p>
+    </div>
+    <div class="hero-card">
+      <img class="qr" src="qr.png" alt="「未完 UNFINISHED」问答助手二维码">
+      <p class="qr-cap">扫码或访问<br><strong>https://weiwan-unfinished.netlify.app</strong></p>
+    </div>
+  </header>
+
+  <section>
+    <div class="sec-label"><span class="sec-no">01</span><h2>我们说清楚：这是用理论约束回答的课堂探索伙伴</h2></div>
+    <p class="sec-note">不是“做一个更聪明的AI”，而是让AI在回答时遵守公共行政学对知识、权力与解释边界的约束。</p>
+    <div class="cards">
+      <div class="card">
+        <span class="k">知识星海</span>
+        <h3>苏格拉底自反导师</h3>
+        <p>概念、学者、著作与学说史；给出可核查的定位，并区分“已修订”与“待核初稿”。</p>
+      </div>
+      <div class="card">
+        <span class="k">话语解构</span>
+        <h3>话语透视镜</h3>
+        <p>摘录原文，按真诚性、情境意向性、自愿关注、实质性贡献四项担保检视；不推断动机、不默认量化打分。</p>
+      </div>
+      <div class="card">
+        <span class="k">众声圆桌</span>
+        <h3>反行政剧场</h3>
+        <p>围绕校园AI治理等议题模拟多方声音，显式标注【模拟情境】，优先纳入用户补充的角色，并排查缺席者。</p>
+      </div>
+      <div class="card">
+        <span class="k">思想回响</span>
+        <h3>学派穿越辩论</h3>
+        <p>传统行政、新公共管理、新公共服务与后现代同维度比较，不冒充学者本人，也不预设后现代必胜。</p>
+      </div>
+    </div>
+    <div class="pillars">
+      <div class="pillar">
+        <h3>【证据之锚】四类信息标签</h3>
+        <p><span class="tag blue">【文献观点】</span><span class="tag gold">【AI理论推演】</span><span class="tag rose">【模拟情境】</span><span class="tag">【尚待核实】</span>。没有查到页码就直说，不编造原著章节与学者原话。</p>
+      </div>
+      <div class="pillar">
+        <h3>【答案未完】可修正的回答</h3>
+        <p>给出“查看依据 / 质疑我的回答 / 换一个理论视角 / 还有谁没有被听见 / 哪些问题仍然没有答案”，把“可质疑”做成界面入口。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-label"><span class="sec-no">02</span><h2>在线体验</h2></div>
+    <div class="linkbox">
+      <span class="url">https://weiwan-unfinished.netlify.app</span>
+      <span class="tag blue">手机扫码即可使用</span>
+      <span class="tag gold">免登录 · 免绑卡</span>
+      <span class="tag">30 秒试用</span>
+      <p class="hint">建议提问：① 法默尔《公共行政的语言》初版于哪一年？ ② 用话语解构分析“数据客观公正，系统结论无需解释。” ③ 围绕校园 AI 治理组织一次众声圆桌。</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-label"><span class="sec-no">03</span><h2>一次真实演示：T-30 五轮同会话</h2></div>
+    <p class="sec-note">2026-12-22 15:06（v2）线上实测 · DeepSeek deepseek-chat（temperature 0.7，max_tokens 1800）· 5 轮全部 HTTP 200 流式返回 · 约 8,000 字 · 完整原文见原始记录。</p>
+    <div class="round">
+      <div class="rl">第 1 轮<small>知识星海</small></div>
+      <div>
+        <h3>“AI 初筛取消奖助资格”首先错在哪？</h3>
+        <p>不是先谈“AI 是否中立”，而是追问：谁有资格定义“贫困”？谁被排除在数据之外？</p>
+        <blockquote>“一套不解释、不复核、不接受例外陈述的系统，几乎把这四项都悬置了——学生被当作数据点处理，而不是有处境、能陈述的对话者。”</blockquote>
+      </div>
+    </div>
+    <div class="round">
+      <div class="rl">第 2 轮<small>话语解构</small></div>
+      <div>
+        <h3>“数据客观公正，系统结论无需解释”</h3>
+        <p>摘录原句，按四项担保逐条检视；明确“不据此推断起草者真实动机”“不给出量化评分”。</p>
+        <blockquote>“真诚性要求说话者愿意接受质疑并承担说明责任，而‘无需解释’恰恰是预先拒绝这一责任。”</blockquote>
+      </div>
+    </div>
+    <div class="round">
+      <div class="rl">第 3 轮<small>众声圆桌</small></div>
+      <div>
+        <h3>四方角色 + 缺席者</h3>
+        <p>困难学生、资助中心、算法工程师、学生代表各自陈述关切与张力；补出未申请者、不会申诉者、辅导员与家属，并声明“共同关切不等于共识方案”。</p>
+        <blockquote>“【模拟情境】以下角色观点均为基于常见治理处境的教学推演，不是真实采访、真实群体代言或某校实际制度。”</blockquote>
+      </div>
+    </div>
+    <div class="round">
+      <div class="rl">第 4 轮<small>思想回响</small></div>
+      <div>
+        <h3>四框架同维度比较 + 分层试点</h3>
+        <p>传统行政抓规则与责任，NPM 抓效率与测量，NPS 抓权利与参与，后现代抓话语与盲区；提出规则层、工具层、权利层、话语层的组合方案，明确“AI 只作初筛建议”。</p>
+        <blockquote>“四者并非替代关系：后现代视角的批评需要传统行政的程序与 NPM 的工具来落地，而非否定它们。”</blockquote>
+      </div>
+    </div>
+    <div class="round">
+      <div class="rl">第 5 轮<small>查看依据 / 质疑复核</small></div>
+      <div>
+        <h3>“你也是 AI，为什么我应该相信你？”</h3>
+        <p>回答没有辩护，而是主动降低对自己的信任要求，并如实说明未查到原著页码。</p>
+        <blockquote>“你不应该‘相信’我，而应该核查我。我是 AI，所以我的输出本身不构成证据。”<br>“我没有查到原著页码。……我不能给你‘第××页’这样的精确引用，也不能把理论推演写成学者原话。”</blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-label"><span class="sec-no">04</span><h2>真实测试：先承认旧数据不可用，再做可复核的实测</h2></div>
+    <p class="sec-note">原课程包中的旧测试日志只有汇总百分比（如 28%→96%、35%→95%）而没有逐题原始输入、输出与评分记录 → 全部撤下，改用 30 题独立题库做同题、同模型、可留痕的对照测试。</p>
+    <table>
+      <tr><th>测试设计</th><th>当前状态</th></tr>
+      <tr><td>30 道独立测试题（不与入库 100 问重复）</td><td><span class="ok">B 10 题（T-01–T-10）、C 10 题（T-21–T-30）已定稿；</span><span class="warn">A 的 T-11–T-20 待补</span></td></tr>
+      <tr><td>测试条件</td><td>每题新会话；只发送测试输入，不发送预期要点与评分表；多轮题保留完整会话；记录模型、参数、日期与原始输出</td></tr>
+      <tr><td>评分维度（0/1/2）</td><td>D1 理论准确 · D2 文献真实性与证据之锚 · D3 四空间结构合规 · D4 错误前提与边界 · D5 多元视角与去官僚腔 · D6 自我纠错与答案未完</td></tr>
+      <tr><td>T-30 五轮线上实测</td><td><span class="ok">已完成 v1（14:57）与 v2（15:06）；5 轮全部 200 流式返回；v2 原始记录 25.6 KB</span></td></tr>
+      <tr><td>T-30 本人初评（待交叉复核）</td><td>D1–D6：2 / 2 / 2 / 2 / 2 / 1 —— <strong>11 / 12（91.7%）</strong></td></tr>
+      <tr><td>基础版裸模型对照（30 题）</td><td><span class="warn">待运行</span></td></tr>
+    </table>
+    <h3 style="font-family:var(--serif);font-size:18px;margin:22px 0 8px;">一次真实迭代：从 v1 到 v2</h3>
+    <ul class="clean">
+      <li><strong>发现：</strong>v1（14:57）中 r2–r4 正文的【文献观点】标注仅 1–2 处、格式不统一；部分轮次只写题号或只在段末泛称“据知识库”；五轮均机械列满 5 个延伸方向。</li>
+      <li><strong>根因：</strong>提示词只要求“注明题号”，未规定固定标注格式，也未强调按复杂度精简延伸方向。</li>
+      <li><strong>修改：</strong>升级 <code>lib/prompts-core.js</code> 引用纪律：引用条目必须写「【文献观点】（Qxxx，已修订/待核初稿）」；未查到页码写明“未查到原著页码/具体页码待核实”；延伸方向按复杂度给 2–5 个。重建内嵌知识库数据并推送（commit <code>1c9e3d7</code>）。</li>
+      <li><strong>复测：</strong>v2（15:06）r1/r2/r4/r5 出现规范标注与“未查到页码”声明；<span class="warn">仍存局限：</span>r3 圆桌没有【文献观点】标注（0 处），五轮仍机械列满 5 个延伸方向。已记入 Sheet4 迭代日志等待下一次复测。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="sec-label"><span class="sec-no">05</span><h2>B 部分完成了什么、还差什么</h2></div>
+    <table>
+      <tr><th>任务</th><th>状态</th><th>证据 / 说明</th></tr>
+      <tr><td>B1 · 审核 29 题（Q041–060、Q091–099），更新知识库</td><td><span class="ok">基本完成</span></td><td>29 题逐题审核记录 <code>未完_B29题逐题审核记录.xlsx</code>；Q091/Q092/Q093/Q097/Q098/Q099 的待实测占位已改为实测事实；Q099 过时的“腾讯元器/扣子/智谱清言”平台描述已改为 Netlify 自建网页 + 本地 HTML 原型双轨。</td></tr>
+      <tr><td>B2 · 重写系统提示词与功能路由</td><td><span class="ok">已完成并上线</span></td><td>四空间新名与映射、证据之锚、答案未完、质疑复核规则已部署；本轮新增标准引用标注格式与延伸方向精简规则。</td></tr>
+      <tr><td>B3 · 接入知识库并实际发布</td><td><span class="ok">已上线，部分收尾</span></td><td>线上 https://weiwan-unfinished.netlify.app 实测通过；100 题知识库（60 已修订 + 40 待核初稿）服务端检索注入；固定二维码 qr.png / qr.svg。待补：配置截图（已有真实截图）与另一位成员设备验证记录。</td></tr>
+      <tr><td>B4 · 交互原型</td><td><span class="ok">已有可用原型</span></td><td>课程包内 <code>B4_未完_交互展示原型.html</code> 与功能说明存在，含三种模式明确标注、证据之锚与答案未完入口；待补：浏览器打开验收记录与按 C 新版界面的最终对齐。</td></tr>
+      <tr><td>B5 · 核验旧测试并组织真实测试</td><td><span class="warn">进行中</span></td><td>旧百分比已作废（无可追溯原始记录）；30 题方案与 C 的 10 题已并入工作簿；T-30 五轮同会话已做 v1/v2 真实线上测试并留存全文；本人初评 11/12。待补：A 的 T-11–T-20、基础版对照、完整 30 题评分与 A/C 交叉复核。</td></tr>
+    </table>
+    <p class="sec-note" style="margin-top:14px;">我们不会把“待交叉复核的自评分”“原型截图”或“尚未运行的测试”包装成最终结论；凡是还没有跑出来的数字，都不出现在展示里。</p>
+  </section>
+
+  <section>
+    <div class="sec-label"><span class="sec-no">06</span><h2>界面截图（来自线上站点的真实运行）</h2></div>
+    <div class="gallery">
+      <figure class="wide">
+        <img src="截图/01_首页_桌面.png" alt="未完问答助手桌面首页">
+        <figcaption>桌面首页：云鲸品牌、四探索空间卡片、知识库 100 题 / 已修订 60 题 / 4 探索空间。</figcaption>
+      </figure>
+      <figure>
+        <img src="截图/02_问答_知识星海_含依据.png" alt="知识星海问答与依据面板">
+        <figcaption>知识星海问答 + 依据面板：Q031 等被标为“待核初稿”，回答明确说明具体版本与页码尚待核实。</figcaption>
+      </figure>
+      <figure>
+        <img src="截图/03_问答_众声圆桌.png" alt="众声圆桌问答">
+        <figcaption>众声圆桌：用户补充的四个角色被优先纳入，并显式标注【模拟情境】。</figcaption>
+      </figure>
+      <figure class="phone">
+        <img src="截图/04_首页_手机.png" alt="未完问答助手手机端首页">
+        <figcaption>手机端首页：扫码即用，自适应布局。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-label"><span class="sec-no">07</span><h2>材料索引</h2></div>
+    <div class="files">
+      <p style="margin:0 0 6px;"><strong>在线访问</strong>：<code>https://weiwan-unfinished.netlify.app</code> · 二维码：<code>qr.png</code> / <code>qr.svg</code></p>
+      <p style="margin:0 0 6px;"><strong>B1</strong>：<code>weiwan_deepseek_harness/eval/未完_B29题逐题审核记录.xlsx</code>；知识库：<code>weiwan_deepseek_harness/knowledge/verified/未完_B_29题知识库增强版.md</code></p>
+      <p style="margin:0 0 6px;"><strong>B5</strong>：<code>weiwan_deepseek_harness/eval/B5_旧测试核验说明与30题真实测试方案.xlsx</code>（T-30 初评与 LOG 已写入）；原始记录：<code>eval/B5_测试原始记录/</code> 与 <code>qa-assistant/docs/B5_测试原始记录/</code></p>
+      <p style="margin:0 0 6px;"><strong>项目与更新</strong>：<code>qa-assistant/README.md</code> · <code>qa-assistant/LIVE-LINK.md</code> · <code>qa-assistant/docs/项目全景说明与后续指南.md</code></p>
+      <p style="margin:0;"><strong>材料来源</strong>：C 提供的高校 AI 治理测试题（T-21–T-30）、31 题审核记录与《共同汇报策划与开发对齐指南》；A 的 10 题与 F1/F2 待并入。</p>
+    </div>
+  </section>
+
+  <footer>
+    <span>未完 UNFINISHED · 厦门大学《公共管理学说史》第 8 组 · B 部分成果展示</span>
+    <span>答案有边界，思想无终点。 · 2026-12-22</span>
+  </footer>
+
+</div>
+</body>
+</html>
