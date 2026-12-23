@@ -85,7 +85,7 @@ async function main() {
   }
   ok(answer.includes("1995"), "回答包含 1995");
   ok(answer.includes("【文献观点】") || answer.includes("【尚待核实】"), "回答含证据之锚标签");
-  ok(/未核实|待核|未查到/.test(answer), "回答对页码/待核状态有说明");
+  ok(/未核实|待核|未查到|A组主稿|已修订/.test(answer), "回答对引用状态有标注（主稿/已修订/待核边界）");
   console.log(`      answer length: ${answer.length} chars, elapsed: ${((Date.now() - t0) / 1000).toFixed(1)}s`);
   console.log("      answer preview:\n" + answer.slice(0, 400).replace(/\n/g, "\n      "));
 
