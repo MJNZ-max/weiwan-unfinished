@@ -8,3 +8,8 @@ tools/cloudflared*.exe
 
 # 本地打包产物（源码 zip 等），不入库
 dist/
+
+# 验收截图/报告打成的分享用 zip（源文件与截图仍入库），不入库
+docs/验证记录/*.zip
+docs/验证记录/.edge-profile-*/
+docs/成果展示/.edge-profile*/

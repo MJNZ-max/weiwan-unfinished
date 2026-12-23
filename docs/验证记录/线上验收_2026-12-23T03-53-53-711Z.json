@@ -1,0 +1,259 @@
+{
+  "startedAt": "2026-12-23T03:53:53.711Z",
+  "finishedAt": "2026-12-23T03:54:36.756Z",
+  "site": "https://weiwan-unfinished.netlify.app",
+  "method": "Edge headless + CDP 真实点击线上站点（非本地服务）",
+  "checks": [
+    {
+      "name": "首页初始：默认自动探索/无激活热区/云鲸陪伴/课堂模式关闭",
+      "pass": true,
+      "details": {
+        "tab": "auto",
+        "card": null,
+        "hot": null,
+        "rolesHidden": true,
+        "rolesValue": "",
+        "whaleTitle": "陪伴 · 等你开口",
+        "whaleImg": "/assets/41_状态_陪伴.webp",
+        "toggle": false,
+        "assistantCount": 0,
+        "lastAnswer": "",
+        "streamingStatusVisible": false,
+        "sendLabel": "发送",
+        "welcomeHidden": false
+      }
+    },
+    {
+      "name": "地图热区→knowledge：导航/卡片/热区同步、云鲸预览状态、角色面板显隐",
+      "pass": true,
+      "details": {
+        "tab": "knowledge",
+        "card": "knowledge",
+        "hot": "knowledge",
+        "rolesHidden": true,
+        "rolesValue": "",
+        "whaleTitle": "探索 · 寻找线索",
+        "whaleImg": "/assets/42_状态_探索.webp",
+        "toggle": false,
+        "assistantCount": 0,
+        "lastAnswer": "",
+        "streamingStatusVisible": false,
+        "sendLabel": "发送",
+        "welcomeHidden": false
+      }
+    },
+    {
+      "name": "地图热区→discourse：导航/卡片/热区同步、云鲸预览状态、角色面板显隐",
+      "pass": true,
+      "details": {
+        "tab": "discourse",
+        "card": "discourse",
+        "hot": "discourse",
+        "rolesHidden": true,
+        "rolesValue": "",
+        "whaleTitle": "思考 · 换个角度",
+        "whaleImg": "/assets/43_状态_思考.webp",
+        "toggle": false,
+        "assistantCount": 0,
+        "lastAnswer": "",
+        "streamingStatusVisible": false,
+        "sendLabel": "发送",
+        "welcomeHidden": false
+      }
+    },
+    {
+      "name": "地图热区→roundtable：导航/卡片/热区同步、云鲸预览状态、角色面板显隐",
+      "pass": true,
+      "details": {
+        "tab": "roundtable",
+        "card": "roundtable",
+        "hot": "roundtable",
+        "rolesHidden": false,
+        "rolesValue": "",
+        "whaleTitle": "倾听 · 还有谁在说",
+        "whaleImg": "/assets/44_状态_倾听.webp",
+        "toggle": false,
+        "assistantCount": 0,
+        "lastAnswer": "",
+        "streamingStatusVisible": false,
+        "sendLabel": "发送",
+        "welcomeHidden": false
+      }
+    },
+    {
+      "name": "地图热区→resonance：导航/卡片/热区同步、云鲸预览状态、角色面板显隐",
+      "pass": true,
+      "details": {
+        "tab": "resonance",
+        "card": "resonance",
+        "hot": "resonance",
+        "rolesHidden": true,
+        "rolesValue": "",
+        "whaleTitle": "思考 · 换个角度",
+        "whaleImg": "/assets/43_状态_思考.webp",
+        "toggle": false,
+        "assistantCount": 0,
+        "lastAnswer": "",
+        "streamingStatusVisible": false,
+        "sendLabel": "发送",
+        "welcomeHidden": false
+      }
+    },
+    {
+      "name": "地图四热区切换后再切回知识星海同步",
+      "pass": true,
+      "details": {
+        "tab": "knowledge",
+        "card": "knowledge",
+        "hot": "knowledge",
+        "rolesHidden": true,
+        "rolesValue": "困难学生、资助中心、算法工程师、学生代表",
+        "whaleTitle": "探索 · 寻找线索",
+        "whaleImg": "/assets/42_状态_探索.webp",
+        "toggle": false,
+        "assistantCount": 0,
+        "lastAnswer": "",
+        "streamingStatusVisible": false,
+        "sendLabel": "发送",
+        "welcomeHidden": false
+      }
+    },
+    {
+      "name": "知识星海问答：HTTP 真实返回、回答含 1995、云鲸完成后回陪伴",
+      "pass": true,
+      "details": {
+        "chars": 248,
+        "head": "法默尔（David John Farmer）的《公共行政的语言》（The Language of Public Administration: Bureaucracy, Modernity, and Postmodernity）初版于 19",
+        "whale": "陪伴 · 等你开口"
+      }
+    },
+    {
+      "name": "请求体 1：mode=knowledge / presentationMode=false / 首轮 history=1",
+      "pass": true,
+      "details": {
+        "mode": "knowledge",
+        "presentationMode": false,
+        "messages": 1
+      }
+    },
+    {
+      "name": "查看依据：面板展开含检索条目与待核说明，云鲸→探索",
+      "pass": true,
+      "details": {
+        "panelChars": 356,
+        "meta": "检索依据\nQ031 · 待核初稿\nQ032 · 待核初稿\nQ040 · 待核初稿\nQ033 · 待核初稿\n知识星海",
+        "whale": "探索 · 寻找线索"
+      }
+    },
+    {
+      "name": "点击“质疑你的回答”：云鲸→倾听、输入框预填且不自动发送",
+      "pass": true,
+      "details": {
+        "prefill": "我想质疑你刚才的回答："
+      }
+    },
+    {
+      "name": "会话中切换顶部导航至众声圆桌：历史保留、角色输入值保留",
+      "pass": true,
+      "details": {
+        "rolesValue": "困难学生、资助中心、算法工程师、学生代表",
+        "msgs": 1
+      }
+    },
+    {
+      "name": "众声圆桌真实问答：请求 mode=roundtable、携带 4 个角色、携带前序历史（3 条=1 轮用户+助手+新问题）",
+      "pass": true,
+      "details": {
+        "mode": "roundtable",
+        "roles": [
+          "困难学生",
+          "资助中心",
+          "算法工程师",
+          "学生代表"
+        ],
+        "messages": 3
+      }
+    },
+    {
+      "name": "众声圆桌回答：含【模拟情境】、云鲸完成后回陪伴",
+      "pass": true,
+      "details": {
+        "chars": 1448,
+        "head": "【众声圆桌】校园自习室 AI 摄像头识别占座\n\n模拟边界声明：以下角色观点均为【模拟情境】，是基于常见校园治理处境推演的可能关切，并非真实采访、真实群体代言或某校真实制度。真实决策须依赖线下调研与听证"
+      }
+    },
+    {
+      "name": "点击“还有谁没有被听见？”：云鲸→启航、输入框预填（未自动发送）",
+      "pass": true,
+      "details": {
+        "prefill": "还有谁没有被听见？请补充分析中可能遗漏的利益主体，并说明他们可能关心什么。"
+      }
+    },
+    {
+      "name": "课堂简明模式：请求体 presentationMode=true、历史继续（5 条）",
+      "pass": true,
+      "details": {
+        "presentationMode": true,
+        "messages": 5
+      }
+    },
+    {
+      "name": "课堂简明模式回答仍含 1995 与证据标注",
+      "pass": true,
+      "details": {
+        "chars": 153,
+        "sample": "法默尔《公共行政的语言》（The Language of Public Administration）初版于 1995 年。\n\n依据：本轮检索到的知识库条目（如 Q031、Q033）均以“法默尔（1995）”指称该书；但出版社与原著页码未在"
+      }
+    },
+    {
+      "name": "手机端首页：云鲸状态条随底部输入区展示、开关可见",
+      "pass": true,
+      "details": {
+        "whalePos": "static",
+        "whaleTitle": "陪伴 · 等你开口",
+        "toggleVisible": true
+      }
+    },
+    {
+      "name": "手机端问答后：最后一条操作按钮位于输入区之上、不被遮挡；输入框与发送按钮在视口内",
+      "pass": true,
+      "details": {
+        "scrollY": 115,
+        "docHeight": 959,
+        "innerHeight": 844,
+        "actionsBottom": 626,
+        "wrapTop": 654,
+        "composerTop": 710,
+        "inputVisible": true,
+        "sendVisible": true,
+        "overlap": -27.9375,
+        "viewportWidth": 390,
+        "lastAnswerChars": 340
+      }
+    },
+    {
+      "name": "线上 /api/health：configured=true、知识库 100/60/40",
+      "pass": true,
+      "details": "{\"ok\":true,\"configured\":true,\"model\":\"deepseek-chat\",\"knowledge\":{\"total\":100,\"verified\":60,\"pending\":40}}"
+    },
+    {
+      "name": "线上前端文件检查：不含 sk- 形式 API Key 明文",
+      "pass": true,
+      "details": "[{\"f\":\"/app.js\",\"status\":200,\"sk\":false,\"keyName\":false},{\"f\":\"/index.html\",\"status\":200,\"sk\":false,\"keyName\":true},{\"f\":\"/styles.css\",\"status\":200,\"sk\":false,\"keyName\":false},{\"f\":\"/setup.html\",\"status\":200,\"sk\":false,\"keyName\":true}]"
+    }
+  ],
+  "passed": 20,
+  "failed": 0,
+  "screenshots": [
+    "01_线上首页_地图与云鲸状态.png",
+    "02_线上_地图切换_众声圆桌.png",
+    "02b_线上_圆桌角色输入.png",
+    "03_线上_知识星海_回答与依据面板.png",
+    "04_线上_质疑入口_云鲸倾听.png",
+    "05_线上_众声圆桌_同会话继续.png",
+    "06_线上_答案未完_启航状态.png",
+    "07_线上_课堂简明模式_开关开启.png",
+    "08_线上_手机首页_紧凑状态条.png",
+    "09_线上_手机_对话与输入框.png"
+  ]
+}
