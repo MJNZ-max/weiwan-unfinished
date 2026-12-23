@@ -454,8 +454,13 @@ function startAnswering(state) {
   state.cardEl.appendChild(state.mdEl);
 }
 
-function entryStatusLabel(status) {
-  return status === 'verified' ? '已修订' : '待核初稿';
+function isKbEntry(e) {
+  return String(e?.id || '').startsWith('KB-');
+}
+
+function entryStatusLabel(e) {
+  if (isKbEntry(e)) return 'A组主稿';
+  return e.status === 'verified' ? '已修订' : '待核初稿';
 }
 
 function renderMeta(state) {
@@ -465,7 +470,7 @@ function renderMeta(state) {
     parts.push('<span class="meta-label">检索依据</span>');
     for (const e of entries) {
       parts.push(
-        `<button type="button" class="entry-chip ${e.status === 'pending' ? 'is-pending' : ''}" data-entry="${escapeHtml(e.id)}" title="${escapeHtml(e.title)}">${escapeHtml(e.id)} · ${entryStatusLabel(e.status)}</button>`
+        `<button type="button" class="entry-chip ${e.status === 'pending' ? 'is-pending' : ''}" data-entry="${escapeHtml(e.id)}" title="${escapeHtml(e.title)}">${escapeHtml(e.id)} · ${entryStatusLabel(e)}</button>`
       );
     }
   } else {
@@ -499,13 +504,17 @@ function renderEvidence(state, show) {
         <div class="evidence-item">
           <strong>${escapeHtml(e.id)}｜${escapeHtml(e.title)}</strong>
           <span class="evidence-status ${e.status === 'pending' ? 'is-pending' : ''}">${
-            e.status === 'verified' ? '已修订 · 可信度较高' : '待核初稿 · 引用需说明待核'
+            isKbEntry(e)
+              ? 'A组主稿 · 条目内已标明待核处'
+              : e.status === 'verified'
+                ? '已修订 · 可信度较高'
+                : '待核初稿 · 引用需说明待核'
           }</span>
           <div>${escapeHtml(e.anchor || '参考依据未标注')}</div>
         </div>`
         )
         .join('') +
-      `<p class="evidence-note">以上条目由本地课程知识库按关键词自动检索匹配，可能并不完整；标注「待核初稿」的内容引用时需说明待核，具体原著章节与页码仍待核实。</p>`;
+      `<p class="evidence-note">以上条目由本地课程知识库按关键词自动检索匹配，可能并不完整；标注「待核初稿」的内容引用时需说明待核，标注「A组主稿」的条目引用时需保留其条目内的待核提示，具体原著章节与页码仍待核实。</p>`;
   }
   state.evidenceEl.hidden = false;
 }

@@ -37,7 +37,7 @@ function check(name, cond, extra = '') {
 let r = await handler(req('/api/health'));
 let data = await r.json();
 check('health 200', r.status === 200);
-check('knowledge 100/60/40', data.knowledge?.total === 100 && data.knowledge?.verified === 60 && data.knowledge?.pending === 40, JSON.stringify(data.knowledge));
+check('knowledge 145/145/0', data.knowledge?.total === 145 && data.knowledge?.verified === 145 && data.knowledge?.pending === 0, JSON.stringify(data.knowledge));
 check('configured true (local .env key loaded)', data.configured === true);
 
 r = await handler(req('/api/config'));
@@ -89,7 +89,7 @@ if (savedKey) {
       else if (p.choices?.[0]?.delta?.content) answer += p.choices[0].delta.content;
     } catch {}
   }
-  check('meta.retrieved contains Q031 (pending)', Boolean(meta?.retrieved?.some((e) => e.id === 'Q031')), JSON.stringify(meta?.retrieved?.map((e) => e.id)));
+  check('meta.retrieved contains Q031 (verified)', Boolean(meta?.retrieved?.some((e) => e.id === 'Q031')), JSON.stringify(meta?.retrieved?.map((e) => e.id)));
   check('meta has mode/model/remaining', meta?.mode === 'knowledge' && Boolean(meta?.model) && 'remaining' in (meta || {}));
   check('answer mentions 1995', answer.includes('1995'), answer.replace(/\s+/g, ' ').slice(0, 120));
   console.log('\n--- answer preview ---\n' + answer.replace(/\s+/g, ' ').slice(0, 260));

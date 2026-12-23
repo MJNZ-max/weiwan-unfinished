@@ -25,7 +25,7 @@ async function main() {
   const { res: hRes, body: health } = await getJson("/api/health");
   ok(hRes.status === 200 && health.ok === true, `GET /api/health → 200 ok (status=${hRes.status})`);
   ok(health.configured === true, `已配置模型 Key: configured=${health.configured}`);
-  ok(health.knowledge && health.knowledge.total === 100 && health.knowledge.verified === 60 && health.knowledge.pending === 40,
+  ok(health.knowledge && health.knowledge.total === 145 && health.knowledge.verified === 145 && health.knowledge.pending === 0,
     `知识库统计: ${JSON.stringify(health.knowledge)}`);
   console.log("      model:", health.model);
 

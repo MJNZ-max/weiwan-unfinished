@@ -340,7 +340,7 @@ try {
 
   // 健康检查与源代码无 Key 泄漏（浏览器内 fetch）
   const health = await ev(`fetch('/api/health').then(r => r.json()).then(j => JSON.stringify(j))`);
-  record('线上 /api/health：configured=true、知识库 100/60/40', /"configured":true/.test(health) && /"total":100/.test(health) && /"verified":60/.test(health), health);
+  record('线上 /api/health：configured=true、知识库 145/145/0', /"configured":true/.test(health) && /"total":145/.test(health) && /"verified":145/.test(health), health);
   const leak = await ev(`(async () => {
     const files = ['/app.js', '/index.html', '/styles.css', '/setup.html'];
     const out = [];
