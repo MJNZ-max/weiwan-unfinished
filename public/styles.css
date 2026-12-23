@@ -1481,7 +1481,8 @@ kbd {
   }
 
   .composer-wrap {
-    padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
+    /* 底部留白避开 Netlify 免费版固定在右下角的 Powered by Netlify 徽标，避免压住发送按钮 */
+    padding: 8px 12px calc(54px + env(safe-area-inset-bottom));
   }
 
   .composer {
